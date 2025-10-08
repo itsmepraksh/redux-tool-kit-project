@@ -1,19 +1,18 @@
-import { createSlice } from "@reduxjs/toolkit"
+import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-    users: []
+    users:null,
 }
 
 const userSlice = createSlice({
-    name : "user",
+    name: "user",
     initialState,
     reducers:{
-        loaduser: (state , action)=>{
+        loaduser:(state,action)=>{
             state.users = action.payload;
         }
     }
 })
 
 export default userSlice.reducer;
-export const {loaduser} = userSlice.actions
-
+export const { loaduser}  = userSlice.actions;

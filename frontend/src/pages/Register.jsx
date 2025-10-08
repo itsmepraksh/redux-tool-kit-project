@@ -1,7 +1,8 @@
 import { nanoid } from "nanoid";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
-
+import { Link, useNavigate } from "react-router-dom";
+import { asyncregisteruser } from "../store/actions/userActions";
+import { useDispatch } from "react-redux";
  
 
 const Register = () => {
@@ -12,9 +13,15 @@ const Register = () => {
     formState: { errors },
   } = useForm();
 
+  const navigate = useNavigate();
+
+  const dispatch = useDispatch();
+
   const registerHandler = (user) => {
     user.id = nanoid();
     console.log(user);
+    dispatch(asyncregisteruser(user))
+    navigate('/login')
   };
   return (
     <div className="  px-10 h-[82vh]">

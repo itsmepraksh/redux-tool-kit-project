@@ -1,8 +1,11 @@
 import { useForm } from "react-hook-form";
 import { nanoid } from "nanoid";
 import { Link } from "react-router-dom";
+import { asyncloginuser } from "../store/actions/userActions";
+import { useDispatch } from "react-redux";
 
 const Login = () => {
+  const dispatch = useDispatch()
   const {
     handleSubmit,
     register,
@@ -13,6 +16,7 @@ const Login = () => {
   const loginHandler = (user) => {
     user.id = nanoid();
     console.log(user);
+    dispatch(asyncloginuser(user));
   };
   return (
     <div className="  px-10 h-[82vh]">
